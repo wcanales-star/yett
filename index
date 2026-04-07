@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estrategia de Confianza Radical - Yett Equity Florida</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background-color: #F3F4F6; color: #1F2937; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        .chart-container { position: relative; width: 100%; max-width: 700px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 400px; } }
+        .material-card { background-color: #ffffff; border-radius: 0.75rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); padding: 2rem; margin-bottom: 2rem; }
+        .flow-box { background-color: #1E3A8A; color: white; padding: 1.5rem; border-radius: 0.5rem; text-align: center; font-weight: bold; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); position: relative; z-index: 10; }
+        .flow-arrow { display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #F97316; font-weight: bold; }
+        .prose strong { color: #1E3A8A; font-weight: bold; }
+        .prose p { margin-bottom: 0.5rem; }
+        .chat-bubble-user { background-color: #F3F4F6; border-left: 4px solid #475569; }
+        .chat-bubble-ai { background-color: #EFF6FF; border-left: 4px solid #1E3A8A; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="bg-[#1E3A8A] text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter">YETT <span class="text-[#F97316]">FLORIDA</span></div>
+            <div class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#manifiesto" class="hover:text-[#F97316] transition-colors">El Manifiesto</a>
+                <a href="#producto" class="hover:text-[#F97316] transition-colors">El Producto</a>
+                <a href="#seguridad" class="hover:text-[#F97316] transition-colors">Blindaje Legal</a>
+                <a href="#simulador" class="hover:text-[#F97316] transition-colors">✨ IA Tools</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#1E3A8A] mb-4">Dolarización y Blindaje Patrimonial</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">La estrategia definitiva para inversionistas chilenos buscando refugio y rentabilidad en el mercado inmobiliario más sólido de Estados Unidos, sin promesas vacías.</p>
+        </header>
+
+        <section id="manifiesto" class="material-card border-l-8 border-[#F97316]">
+            <h2 class="text-3xl font-bold text-[#1E3A8A] mb-4 flex items-center"><span class="text-4xl mr-3">&#9888;</span> El Elefante en la Habitación</h2>
+            <p class="text-lg text-gray-700 leading-relaxed mb-4">Hoy en Chile hay un éxodo de capital, y lamentablemente, el mercado está lleno de "oportunidades" que son un espejismo: terrenos donde no se puede construir o rentabilidades del 15% garantizadas por arte de magia.</p>
+            <p class="text-lg text-gray-700 leading-relaxed font-semibold">Si alguien te garantiza un retorno variable en EE.UU., corre.</p>
+            <p class="text-lg text-gray-700 leading-relaxed mt-4">Nosotros en Yett no hacemos eso. Nosotros construimos casas para la fuerza laboral americana. Es un negocio aburrido, conservador y predecible. Aquí te mostramos cómo blindamos tu capital con datos duros.</p>
+        </section>
+
+        <section id="producto" class="material-card">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-[#1E3A8A] mb-2 flex items-center"><span class="text-4xl mr-3">&#127960;</span> El Producto: Vivienda "Entry Level"</h2>
+                <p class="text-gray-700 text-lg">No hacemos casas de lujo que tarden años en venderse. Desarrollamos viviendas de <strong>$350,000 a $380,000 USD</strong>. ¿Por qué? Porque el déficit habitacional para este segmento en Florida es brutal. Son propiedades pre-aprobadas para créditos FHA del gobierno federal.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mt-8">
+                <div><div class="chart-container"><canvas id="demandChart"></canvas></div></div>
+                <div class="space-y-6">
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="text-xl font-bold text-[#1E3A8A] mb-2">A Prueba de Recesión</h3>
+                        <p class="text-gray-600">Si hay recesión, la familia trabajadora <strong>sigue necesitando</strong> una primera vivienda financiada. Es el segmento más líquido del Real Estate americano.</p>
+                    </div>
+                    <div class="flex items-center space-x-4 bg-[#1E3A8A] text-white p-6 rounded-lg">
+                        <div class="text-5xl">&#128176;</div>
+                        <div><p class="text-sm uppercase tracking-wide opacity-80">Ticket de Inversión Ideal</p><p class="text-3xl font-bold">$100,000 USD</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="seguridad" class="material-card bg-gray-50">
+            <h2 class="text-3xl font-bold text-[#1E3A8A] mb-4 flex items-center"><span class="text-4xl mr-3">&#128737;</span> La Caja Fuerte: Estructura Legal</h2>
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 md:space-x-4 max-w-5xl mx-auto py-8">
+                <div class="flex flex-col items-center w-full md:w-1/4"><div class="flow-box w-full"><div class="text-3xl mb-2">&#129489;&#8205;&#128188;</div>Tú<br>(Inversionista)</div></div>
+                <div class="flow-arrow hidden md:flex">&#10132;</div><div class="flow-arrow md:hidden rotate-90">&#10132;</div>
+                <div class="flex flex-col items-center w-full md:w-1/4"><div class="flow-box w-full" style="background-color: #F97316;"><div class="text-3xl mb-2">&#9990;</div>Title Company<br>(Custodio)</div></div>
+                <div class="flow-arrow hidden md:flex">&#10132;</div><div class="flow-arrow md:hidden rotate-90">&#10132;</div>
+                <div class="flex flex-col items-center w-full md:w-1/4"><div class="flow-box w-full" style="background-color: #14B8A6;"><div class="text-3xl mb-2">&#128180;</div>LLC del Proyecto<br>(Propiedad)</div></div>
+            </div>
+        </section>
+
+        <div id="simulador" class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            <section class="material-card border-t-4 border-[#14B8A6] flex flex-col h-full !mb-0">
+                <h2 class="text-2xl font-bold text-[#1E3A8A] mb-2 flex items-center"><span class="text-3xl mr-2">&#129504;</span> Diagnóstico Patrimonial</h2>
+                <div class="space-y-4 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Capital inmovilizado en Chile</label>
+                        <input type="text" id="sim-capital" placeholder="Ej: 50.000.000 CLP" class="w-full p-3 border border-gray-300 rounded-md outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">¿Cuál es tu mayor temor al invertir fuera?</label>
+                        <select id="sim-miedo" class="w-full p-3 border border-gray-300 rounded-md outline-none">
+                            <option value="Fraudes o perder la plata">Miedo a estafas</option>
+                            <option value="Desconocimiento legal">No entiendo la parte legal</option>
+                            <option value="Que el proyecto quede botado o sin vender">Que el proyecto no se venda</option>
+                        </select>
+                    </div>
+                    <button onclick="generarDiagnostico()" id="btn-diagnostico" class="w-full bg-[#1E3A8A] hover:bg-blue-900 text-white font-bold py-3 px-4 rounded-md">✨ Generar Análisis</button>
+                </div>
+                <div id="sim-result-container" class="hidden mt-auto bg-[#EFF6FF] border border-blue-200 rounded-md p-4 prose text-sm text-gray-800">
+                    <div id="sim-loading" class="hidden text-center text-[#1E3A8A] py-4">⏳ Analizando escenario...</div>
+                    <div id="sim-result-text"></div>
+                </div>
+            </section>
+
+            <section class="material-card border-t-4 border-[#F97316] flex flex-col h-full !mb-0">
+                <h2 class="text-2xl font-bold text-[#1E3A8A] mb-2 flex items-center"><span class="text-3xl mr-2">&#128110;</span> Asistente Legal Yett</h2>
+                <div class="flex-grow bg-gray-50 border border-gray-200 rounded-md p-4 mb-4 h-64 overflow-y-auto flex flex-col space-y-3" id="chat-history">
+                    <div class="chat-bubble-ai p-3 rounded-md text-sm text-gray-800 self-start max-w-[85%]">¡Hola! ¿Tienes dudas sobre la Title Company o cómo operan las LLC en Florida? Escríbelo aquí.</div>
+                </div>
+                <div class="flex space-x-2 mt-auto">
+                    <input type="text" id="chat-input" placeholder="Ej: ¿Qué pasa si la constructora quiebra?" class="flex-grow p-3 border border-gray-300 rounded-md text-sm">
+                    <button onclick="enviarPregunta()" id="btn-chat" class="bg-[#F97316] hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-md">✨ Enviar</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Graficos de Dona
+        const demandCtx = document.getElementById('demandChart').getContext('2d');
+        new Chart(demandCtx, {
+            type: 'doughnut',
+            data: { labels: ['Fuerza Laboral (FHA)', 'Medio', 'Lujo'], datasets: [{ data: [65, 25, 10], backgroundColor: ['#F97316', '#14B8A6', '#CBD5E1'] }] },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '65%' }
+        });
+
+        // =====================================================================
+        // INTEGRACIÓN API DE GEMINI (VERSIÓN ESTABLE Y CORREGIDA PARA GITHUB)
+        // =====================================================================
+        const apiKey = "AIzaSyDU0OZTqJduQcZWHfGojRK8xwhCc772rUY"; 
+        const geminiEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+
+        async function callGemini(promptText, systemInstructionText) {
+            const payload = { 
+                contents: [{ parts: [{ text: promptText }] }], 
+                systemInstruction: { parts: [{ text: systemInstructionText }] } 
+            };
+            const options = { 
+                method: 'POST', 
+                headers: { 'Content-Type': 'application/json' }, 
+                body: JSON.stringify(payload) 
+            };
+            try {
+                const res = await fetch(geminiEndpoint, options);
+                const result = await res.json();
+                if (result.error) {
+                    console.error("Error de la API:", result.error);
+                    return "El sistema se encuentra saturado. Por favor, contacta directamente con tu Asesor de Capital Yett para revisar tu escenario en persona.";
+                }
+                return result.candidates?.[0]?.content?.parts?.[0]?.text || "No se pudo generar respuesta.";
+            } catch (error) { 
+                console.error("Error de Red:", error);
+                return "Error de conexión. Intenta de nuevo en unos segundos."; 
+            }
+        }
+
+        // Convertidor básico de texto Markdown a HTML (Para negritas y párrafos)
+        function formatMarkdown(text) { 
+            return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').split('\n\n').map(p => `<p>${p}</p>`).join(''); 
+        }
+
+        // FUNCIONALIDAD: DIAGNÓSTICO PATRIMONIAL
+        async function generarDiagnostico() {
+            const capital = document.getElementById('sim-capital').value.trim();
+            const miedo = document.getElementById('sim-miedo').value;
+            const btn = document.getElementById('btn-diagnostico');
+            if (!capital) return alert("Por favor, ingresa un monto aproximado de capital.");
+
+            btn.disabled = true; btn.innerHTML = "⏳ Analizando escenario...";
+            document.getElementById('sim-result-container').classList.remove('hidden');
+            document.getElementById('sim-loading').classList.remove('hidden');
+            document.getElementById('sim-result-text').innerHTML = "";
+
+            const sys = `Eres "El Estratega de Capital Florida". Hablas de manera directa, segura y profesional. Tu objetivo es convencer a un inversionista chileno de mover su capital a proyectos "Entry Level" (casas de $350k-$380k) en Florida usando el modelo institucional Yett (Title Company, LLC). Explica por qué esto soluciona su miedo puntual. Máximo 2 párrafos cortos.`;
+            const usr = `Tengo ${capital} inmovilizados. Mi mayor preocupación para invertir fuera es: "${miedo}". ¿Qué estrategia recomiendas?`;
+
+            const res = await callGemini(usr, sys);
+            document.getElementById('sim-loading').classList.add('hidden');
+            document.getElementById('sim-result-text').innerHTML = formatMarkdown(res);
+            btn.disabled = false; btn.innerHTML = "✨ Generar Nuevo Análisis";
+        }
+
+        // FUNCIONALIDAD: CHATBOT LEGAL
+        async function enviarPregunta() {
+            const input = document.getElementById('chat-input');
+            const pregunta = input.value.trim();
+            const chatHistory = document.getElementById('chat-history');
+            const btn = document.getElementById('btn-chat');
+            if (!pregunta) return;
+
+            // Mostrar pregunta del usuario
+            chatHistory.innerHTML += `<div class="chat-bubble-user p-3 rounded-md text-sm text-gray-800 self-end max-w-[85%]">${pregunta}</div>`;
+            input.value = ""; chatHistory.scrollTop = chatHistory.scrollHeight;
+            
+            // Mostrar estado "Pensando"
+            btn.disabled = true; btn.innerHTML = "⏳ Consultando...";
+            const id = 'l-' + Date.now();
+            chatHistory.innerHTML += `<div id="${id}" class="chat-bubble-ai p-3 rounded-md text-sm text-gray-500 self-start">Consultando contratos y estructura...</div>`;
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+
+            // Llamada a IA
+            const sys = `Eres un experto legal y financiero de Yett Equity Florida. Conoces todo sobre LLCs, Title Company (Cuentas Escrow) y el mercado FHA. Responde dudas de inversionistas chilenos de forma directa y contundente para matar objeciones. Máximo 3 líneas. No ofrezcas garantías ilegales, habla de economía real.`;
+            const res = await callGemini(pregunta, sys);
+
+            // Mostrar respuesta
+            document.getElementById(id).remove();
+            chatHistory.innerHTML += `<div class="chat-bubble-ai p-3 rounded-md text-sm text-gray-800 self-start max-w-[85%] prose">${formatMarkdown(res)}</div>`;
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+            btn.disabled = false; btn.innerHTML = "✨ Enviar";
+        }
+        
+        // Permitir enviar con la tecla Enter
+        document.getElementById('chat-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') enviarPregunta();
+        });
+    </script>
+</body>
+</html>
